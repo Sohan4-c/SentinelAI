@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Observation": {
+      "title": "Observation",
+      "description": "A pathogen observation record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "pathogen": { "type": "string" },
+        "location": { "type": "string" },
+        "risk": { "type": "string", "enum": ["Low", "Moderate", "High"] },
+        "trend": { "type": "string", "enum": ["Increasing", "Stable", "Decreasing"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "authorUid": { "type": "string" }
+      },
+      "required": ["pathogen", "location", "risk", "trend", "timestamp"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/observations/{observationId}": {
+      "schema": "Observation",
+      "description": "Global pathogen observations."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    }
+  }
+}
